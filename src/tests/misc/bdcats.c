@@ -135,10 +135,8 @@ main(int argc, char **argv)
         t0 = MPI_Wtime();
 #endif
         for (int i = 0; i < 8; i++) {
-            sprintf(obj_name, "%s-%d", obj_names[i], iter);
-#ifdef ENABLE_MPI
-            obj_ids[i] = PDCobj_open_coll(obj_name, pdc_id, MPI_COMM_WORLD);
-#else
+            // sprintf(obj_name, "%s-%d", obj_names[i], iter);
+            sprintf(obj_name, "%s-%d", obj_names[i], 0);
             obj_ids[i] = PDCobj_open(obj_name, pdc_id);
 #endif
             if (obj_ids[i] == 0) {
