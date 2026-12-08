@@ -374,7 +374,7 @@ endif()
 #-----------------------------------------------------------------------------
 # LUSTRE option
 #-----------------------------------------------------------------------------
-option(PDC_ENABLE_LUSTRE "Enable Lustre." OFF)
+option(PDC_ENABLE_LUSTRE "Enable Lustre." ON)
 if(PDC_ENABLE_LUSTRE)
   set(ENABLE_LUSTRE 1)
   set(PDC_LUSTRE_TOTAL_OST "256" CACHE STRING "Number of Lustre OSTs")
@@ -394,7 +394,7 @@ endif()
 option(PDC_SERVER_CACHE "Enable Server Caching." ON)
 if(PDC_SERVER_CACHE)
   set(PDC_SERVER_CACHE 1)
-  set(PDC_SERVER_CACHE_MAX_GB "32" CACHE STRING "Max GB for server cache")
+  set(PDC_SERVER_CACHE_MAX_GB "64" CACHE STRING "Max GB for server cache")
   set(PDC_SERVER_IDLE_CACHE_FLUSH_TIME "3" CACHE STRING "Idle time to initiate flush from server cache")
 
   add_compile_definitions(PDC_SERVER_CACHE_MAX_GB=${PDC_SERVER_CACHE_MAX_GB} PDC_SERVER_IDLE_CACHE_FLUSH_TIME=${PDC_SERVER_IDLE_CACHE_FLUSH_TIME})
@@ -404,7 +404,7 @@ endif()
 #-----------------------------------------------------------------------------
 # CHECKPOINT option
 #-----------------------------------------------------------------------------
-option(PDC_ENABLE_CHECKPOINT "Enable checkpointing." ON)
+option(PDC_ENABLE_CHECKPOINT "Enable checkpointing." OFF)
 if(PDC_ENABLE_CHECKPOINT)
   set(PDC_ENABLE_CHECKPOINT 1)
 endif()
