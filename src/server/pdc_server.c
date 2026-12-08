@@ -892,6 +892,9 @@ PDC_Server_init(int port, hg_class_t **hg_class, hg_context_t **hg_context)
     }
     else {
         LOG_INFO("Environment variable HG_TRANSPORT was set\n");
+        if (strpbrk(hg_transport, ";&|`$<>") != NULL)
+            hg_transport = (char *)default_hg_transport;
+    }
 
     ret_value = PDC_build_mercury_na_info_string(hg_transport, port, cxi_pid_base, na_info_string,
                                                  sizeof(na_info_string), host_buf, sizeof(host_buf));
