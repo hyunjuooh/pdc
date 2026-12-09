@@ -1429,6 +1429,9 @@ drc_access_again:
     else if (scoped_env_count > 0 && pdc_client_mpi_rank_g == 0)
         LOG_INFO("Scoped Slingshot CXI auth for Mercury: svc=%u vni=%u device=%s\n", scoped_svc_id,
                  scoped_vni, scoped_device);
+    /* Separate Slurm steps need the job VNI for client/server communication. */
+    if (getenv("PDC_HG_AUTH_KEY") != NULL)
+        init_info.na_init_info.auth_key = getenv("PDC_HG_AUTH_KEY");
     *hg_class = HG_Init_opt(na_info_string, HG_TRUE, &init_info);
     PDC_restore_scoped_env(scoped_envs, scoped_env_count);
     if (*hg_class == NULL)
