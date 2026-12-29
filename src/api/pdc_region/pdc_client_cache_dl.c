@@ -277,11 +277,11 @@ PDC_client_cache_dl_init()
     {
         const char *pretouch_env = getenv("PDC_CLIENT_CACHE_PRETOUCH");
         if (pretouch_env == NULL || atoi(pretouch_env) != 0) {
-            double pretouch_start = MPI_Wtime();
+            double pretouch_start       = MPI_Wtime();
             size_t total_bytes_to_touch = (size_t)MAX_SLOTS_PER_NODE * (size_t)MAX_ITEM_SIZE;
-            size_t share = (total_bytes_to_touch + client_info.node_size - 1) / client_info.node_size;
-            size_t begin = share * (size_t)client_info.node_rank;
-            size_t end   = (begin + share < total_bytes_to_touch) ? begin + share : total_bytes_to_touch;
+            size_t share     = (total_bytes_to_touch + client_info.node_size - 1) / client_info.node_size;
+            size_t begin     = share * (size_t)client_info.node_rank;
+            size_t end       = (begin + share < total_bytes_to_touch) ? begin + share : total_bytes_to_touch;
             size_t page_size = (size_t)sysconf(_SC_PAGESIZE);
 
             for (size_t touch_offset = begin; touch_offset < end; touch_offset += page_size)
