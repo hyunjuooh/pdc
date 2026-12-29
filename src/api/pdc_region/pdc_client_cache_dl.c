@@ -271,6 +271,27 @@ PDC_client_cache_dl_init()
            client_info.world_rank);
     fflush(stdout);
 
+    // Step 8. Pre-touch the shared cache data so that inserts and exchanges in the first
+    // epochs do not pay the page-fault cost of first writes. Each rank on the node touches
+    // an equal share of the pages. Set PDC_CLIENT_CACHE_PRETOUCH=0 to skip this step.
+    {
+        const char *pretouch_env = getenv("PDC_CLIENT_CACHE_PRETOUCH");
+        if (pretouch_env == NULL || atoi(pretouch_env) != 0) {
+            double pretouch_start = MPI_Wtime();
+            size_t total_bytes_to_touch = (size_t)MAX_SLOTS_PER_NODE * (size_t)MAX_ITEM_SIZE;
+            size_t share = (total_bytes_to_touch + client_info.node_size - 1) / client_info.node_size;
+            size_t begin = share * (size_t)client_info.node_rank;
+            size_t end   = (begin + share < total_bytes_to_touch) ? begin + share : total_bytes_to_touch;
+            size_t page_size = (size_t)sysconf(_SC_PAGESIZE);
+
+            for (size_t touch_offset = begin; touch_offset < end; touch_offset += page_size)
+                client_info.node_shared_data_base[touch_offset] = 0;
+
+            PDC_client_cache_timelog(pretouch_start,
+                                     "PDC_client_cache_dl_init - pre-touch shared cache memory");
+        }
+    }
+
     MPI_Barrier(client_cache_node_comm);
     MPI_Barrier(client_cache_world_comm);
 
